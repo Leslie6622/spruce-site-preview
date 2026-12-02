@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>关税与到岸成本 — 宁波绅柏 SPRUCE</title>
+<meta name="description" content="厄瓜多尔复合关税、FODINFA、增值税、付汇税，以及自贸协定不覆盖成衣的事实。">
+<meta name="theme-color" content="#12263A">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nbspruce.pages.dev/duty.html">
+<link rel="alternate" hreflang="es" href="https://nbspruce.pages.dev/es/duty.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://nbspruce.pages.dev/zh/duty.html">
+<link rel="icon" href="../assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="关税与到岸成本 — 宁波绅柏 SPRUCE">
+<meta property="og:description" content="厄瓜多尔复合关税、FODINFA、增值税、付汇税，以及自贸协定不覆盖成衣的事实。">
+<meta property="og:image" content="https://nbspruce.pages.dev/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/calc.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+<polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="#12263A" stroke-width="2"/>
+<path d="M26 15c-1.5-2-4-3-6.2-3-3 0-5 1.6-5 3.8 0 2.4 2.3 3.2 5.2 4 3.4.9 6 1.9 6 5.1 0 2.9-2.7 4.9-6.3 4.9-2.8 0-5.4-1.2-6.8-3.3"
+      fill="none" stroke="#B08D57" stroke-width="2.1" stroke-linecap="round"/></svg><b>SPRUCE</b></a>
+    <div class="nav-links"><a href="index.html">首页</a><a href="capability.html">生产与品控</a><a href="products.html">供应品类</a><a href="lookbook.html">选款册</a><a href="profile.html">出运记录</a><a href="duty.html" class="active">到岸税费测算</a><a href="company.html">企业资质</a><a href="faq.html">常见问答</a></div>
+    <div class="nav-right">
+      <div class="lang"><a href="../duty.html">EN</a><span>|</span><a href="../es/duty.html">ES</a><span>|</span><a href="duty.html" class="on">中文</a></div>
+      <a class="nav-cta" href="contact.html">索取报价</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</nav>
+<main id="main">
+<section class="phero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">首页</a><span>/</span>到岸税费测算</div>
+    <div class="phase">订柜前，先算一遍</div>
+    <h1>厄瓜多尔服装进口税费结构与到岸成本测算。</h1>
+    <p>厄瓜多尔对 61–62 章服装按“每公斤固定税 + 从价税”复合计征，再加 FODINFA、增值税和付汇税。下面的计算器按订货量和单件净重，帮你在订柜前算清单件到岸成本。</p>
+  </div>
+</section>
+
+<section id="calculator" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>你的柜子，到港到底要花多少钱</h2>
+      <p>拖动参数，实时算。模型按 2024–2025 年公开税则测算 61–62 章：10% 从价 + 5.50 美元/公斤从量，另加 FODINFA、增值税与付汇税。对外报价前请按十位子目核对。</p>
+    </div>
+
+    <div class="calc-wrap" data-calc>
+      <div class="calc-in">
+        <h3>你的订单</h3>
+        <p class="calc-sub">默认值是一票 1,000 件西装订单。</p>
+
+        <div class="presets"><button type="button" data-qty="1000" data-fob="22.5" data-w="0.65" data-p="blazer" data-fr="1.85" class="on">西装订单 · 1,000 件</button><button type="button" data-qty="600" data-fob="14.0" data-w="0.42" data-p="dress" data-fr="1.85">连衣裙订单 · 600 件</button><button type="button" data-qty="1500" data-fob="9.5" data-w="0.28" data-p="shirt" data-fr="1.85">衬衫订单 · 1,500 件</button></div>
+
+        <div class="field">
+          <label for="c-product">产品线</label>
+          <select id="c-product" name="product"><option value="blazer">男式两件套西服 · HS 6203</option><option value="dress">梭织连衣裙 · HS 6204</option><option value="shirt">衬衫与女衫 · HS 6205</option><option value="workwear">工装背带裤 · HS 6203/6204</option></select>
+        </div>
+
+        <div class="field">
+          <label for="c-qty">数量（件） <b data-v="qty">1,000</b></label>
+          <input id="c-qty" type="range" name="qty" min="300" max="5000" step="50" value="1000">
+        </div>
+
+        <div class="field">
+          <label for="c-fob">单件 FOB 价（美元） <b data-v="fob">$22.50</b></label>
+          <input id="c-fob" type="range" name="fob" min="6" max="60" step="0.5" value="22.5">
+        </div>
+
+        <div class="field">
+          <label for="c-weight">单件净重（公斤） <b data-v="weight">0.65 kg</b></label>
+          <input id="c-weight" type="range" name="weight" min="0.2" max="1.6" step="0.01" value="0.65">
+        </div>
+
+        <div class="field mb-0">
+          <label for="c-freight">单件运费与保险（美元） <b data-v="freight">$1.85</b></label>
+          <input id="c-freight" type="range" name="freight" min="0.3" max="3" step="0.05" value="1.85">
+        </div>
+      </div>
+
+      <div class="calc-out">
+        <h3>瓜亚基尔到岸成本</h3>
+        <p class="calc-sub">单件口径，CIF 基准。</p>
+
+        <div class="big">
+          <span class="num" data-o="per">$0.00</span>
+          <span class="unit">单件到岸成本</span>
+          <span class="tot">整单合计<b data-o="total">$0.00</b></span>
+        </div>
+
+        <table class="rows">
+          <tr><td><i style="background:#12263A"></i>货值（CIF）</td><td class="n" data-o="goods">—</td></tr>
+          <tr><td><i style="background:#B08D57"></i>关税 — 从价 10%</td><td class="n" data-o="duty">—</td></tr>
+          <tr><td><i style="background:#D9C29A"></i>关税 — 从量，5.50 美元/公斤</td><td class="n" data-o="specific">—</td></tr>
+          <tr><td><i style="background:#C9D6E2"></i>FODINFA 0.5%</td><td class="n" data-o="fodinfa">—</td></tr>
+          <tr><td><i style="background:#C9D6E2"></i>增值税 IVA 15%</td><td class="n" data-o="iva">—</td></tr>
+          <tr><td><i style="background:#C9D6E2"></i>付汇税 ISD 5%</td><td class="n" data-o="isd">—</td></tr>
+          <tr class="sum"><td>单件到岸完税合计</td><td class="n" data-o="sum">—</td></tr>
+        </table>
+
+        <div class="stack">
+          <i data-s="goods" style="background:#12263A;width:0"></i>
+          <i data-s="duty" style="background:#B08D57;width:0"></i>
+          <i data-s="spec" style="background:#D9C29A;width:0"></i>
+          <i data-s="other" style="background:#C9D6E2;width:0"></i>
+        </div>
+        <div class="legend">
+          <span><em style="background:#12263A"></em>货值（CIF）</span>
+          <span><em style="background:#B08D57"></em>关税 — 从价 10%</span>
+          <span><em style="background:#D9C29A"></em>关税 — 从量，5.50 美元/公斤</span>
+          <span><em style="background:#C9D6E2"></em>全部税费占比 <b data-o="share">0%</b></span>
+        </div>
+
+        <div class="calc-cta">
+          <button class="btn btn-p btn-sm" type="button" data-act="send">把这组参数发给 Seymour</button>
+          <button class="btn btn-s btn-sm" type="button" data-act="copy">复制明细</button>
+        </div>
+        <div class="calc-flash" data-flash></div>
+        <p class="calc-note">按 61–62 章 2024–2025 年公开税率测算。订柜前请以现行税则确认具体子目。小数按未舍入值计算，逐项四舍五入后可能差 1 分。</p>
+      </div>
+
+      <div class="calc-live" data-live>
+        <span class="cl-lbl">单件到岸成本</span>
+        <b class="cl-per" data-o="per">$0.00</b>
+        <span class="cl-tot">整单合计 <b data-o="total">$0.00</b></span>
+        <a class="cl-cta" href="contact.html?intent=quote&amp;style=all">按此询价</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="navy">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:start">
+      <div>
+        <p style="font-size:15px;color:#3C4B58;margin-bottom:15px">61–62 章按<b>复合方式</b>计征——每公斤固定额 + 从价百分比；其上再叠加 FODINFA、增值税和付汇出境税。</p>
+        <p style="font-size:15px;color:#3C4B58;margin-bottom:15px">因此两票 FOB 相同的货，到岸成本可能差很远：<b>单件重量、申报归类与货值密度决定实际税率</b>。</p>
+        <div class="warn-box">
+          <span class="lbl">税则说明</span>
+          <p>中厄自贸协定 2024 年 5 月生效，<b>排除 828 个税目</b>，纺织品与服装在其中。优惠原产地证不减免厄瓜多尔的成衣关税，报关按一般税率计征。</p>
+        </div>
+      </div>
+      <div>
+        <ul class="cost-list">
+          <li><span>进口关税</span><span>复合：每公斤 + 从价</span></li>
+          <li><span>FODINFA</span><span>CIF 的 0.5%</span></li>
+          <li><span>增值税 IVA</span><span>15%</span></li>
+          <li><span>付汇税 ISD</span><span>5%</span></li>
+          <li><span>自贸协定服装优惠</span><span>不适用</span></li>
+        </ul>
+        <p class="note-sm mt-18">税率为 2024–2025 年公开口径。核价前请以现行税则确认具体子目。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>《厄瓜多尔服装进口到岸成本核算简报》</h2>
+        <p>这份简报把四层税费分开算清，用 1,000 件男式西装做了一遍实算，还列出瓜亚基尔港最常卡住清关的三类单证。</p>
+        <p>无需填写表单留资，您可直接在线查阅或打印 PDF。</p>
+        <a class="btn btn-p btn-sm mt-10" href="../landed-cost-note-zh.html">打开这份说明（可打印 / 存 PDF）</a>
+      </div>
+      <div class="lead">
+        <div class="tagline">我们能做什么</div>
+        <h3>真正会移动这个数字的三件事</h3>
+        <ul>
+          <li>开票前逐条复核归类，不让报关环节回头改。</li>
+          <li>按单件重量规划装箱与包装——固定关税是按公斤收的。</li>
+          <li>提前和你的银行对好付款结构，别让 ISD 在结算那天才冒出来。</li>
+        </ul>
+        <a class="btn btn-p btn-sm" href="contact.html">要一份带算例的报价</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="foot-note">宁波绅柏进出口有限公司 · 注册于浙江宁波。</p>
+    <div class="foot-grid">
+      <div><h4>SPRUCE 绅柏</h4>
+        <p class="lh-18">成衣与梭织面料出口。从工艺单到清关单证，由同一支团队跟进。</p>
+        <div class="mono">统一社会信用代码 91330201MA290K1E4D</div>
+        <div class="mono">进出口企业代码 3302MA290K1E4</div></div>
+      <div><h4>站内导航</h4><a href="index.html">首页</a><a href="capability.html">生产与品控</a><a href="products.html">供应品类</a><a href="lookbook.html">选款册</a><a href="profile.html">出运记录</a><a href="duty.html">到岸税费测算</a><a href="company.html">企业资质</a><a href="faq.html">常见问答</a></div>
+      <div><h4>联系方式</h4>
+        <a href="mailto:seymour@nbspruce.com">seymour@nbspruce.com</a>
+        <a href="https://wa.me/8613800000000" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="contact.html">询盘表单</a></div>
+      <div><h4>办公与样衣间</h4>
+        <p class="lh-18">浙江省宁波市鄞州区<br>姜山 MAX 科技园 3 号楼<br>邮编 315191</p></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 宁波绅柏进出口有限公司</span>
+      <span class="mono">USCC 91330201MA290K1E4D · IE 3302MA290K1E4</span>
+    </div>
+  </div>
+</footer>
+<div class="mbar">
+  <a href="https://wa.me/8613800000000" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="contact.html">邮件询盘</a>
+</div>
+<script>
+document.getElementById('burger').addEventListener('click', function(){
+  var o = document.body.classList.toggle('menu-open');
+  this.setAttribute('aria-expanded', o ? 'true' : 'false');
+});
+</script>
+<script src="../assets/calc.js" defer></script>
+</body>
+</html>

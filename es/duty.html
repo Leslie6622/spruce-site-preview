@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Aranceles y costo aterrizado en Ecuador — Ningbo Spruce</title>
+<meta name="description" content="Arancel compuesto, FODINFA, IVA e ISD para confecciones en Ecuador, y lo que el TLC no cubre.">
+<meta name="theme-color" content="#12263A">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nbspruce.pages.dev/duty.html">
+<link rel="alternate" hreflang="es" href="https://nbspruce.pages.dev/es/duty.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://nbspruce.pages.dev/zh/duty.html">
+<link rel="icon" href="../assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aranceles y costo aterrizado en Ecuador — Ningbo Spruce">
+<meta property="og:description" content="Arancel compuesto, FODINFA, IVA e ISD para confecciones en Ecuador, y lo que el TLC no cubre.">
+<meta property="og:image" content="https://nbspruce.pages.dev/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="../assets/calc.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+<polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="#12263A" stroke-width="2"/>
+<path d="M26 15c-1.5-2-4-3-6.2-3-3 0-5 1.6-5 3.8 0 2.4 2.3 3.2 5.2 4 3.4.9 6 1.9 6 5.1 0 2.9-2.7 4.9-6.3 4.9-2.8 0-5.4-1.2-6.8-3.3"
+      fill="none" stroke="#B08D57" stroke-width="2.1" stroke-linecap="round"/></svg><b>SPRUCE</b></a>
+    <div class="nav-links"><a href="index.html">Inicio</a><a href="capability.html">Producción y control</a><a href="products.html">Productos</a><a href="lookbook.html">Catálogo</a><a href="duty.html" class="active">Aranceles y costo</a><details class="nav-more"><summary>Más</summary><div class="nav-more-menu"><a href="profile.html">Registro de embarques</a><a href="company.html">Credenciales</a><a href="faq.html">Preguntas frecuentes</a></div></details></div>
+    <div class="nav-right">
+      <div class="lang"><a href="../duty.html">EN</a><span>|</span><a href="duty.html" class="on">ES</a><span>|</span><a href="../zh/duty.html">中文</a></div>
+      <a class="nav-cta" href="contact.html">Cotizar</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</nav>
+<main id="main"><section class="phero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Inicio</a><span>/</span>Aranceles y costo</div>
+    <div class="phase">Haga números antes de reservar</div>
+    <h1>Arancel de importación de confecciones en Ecuador y costo aterrizado.</h1>
+    <p>Los capítulos 61–62 se gravan de forma compuesta en Ecuador. El modelo siguiente sigue esa estructura.</p>
+  </div>
+</section>
+
+<section id="calculator" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Lo que realmente cuesta su contenedor</h2>
+      <p>Mueva los controles. El modelo aplica las tasas publicadas 2024–2025 para los capítulos 61–62: 10% ad valorem más USD 5,50/kg específico, luego FODINFA, IVA e ISD. Confirme su subpartida de diez dígitos antes de cotizar.</p>
+    </div>
+
+    <div class="calc-wrap" data-calc>
+      <div class="calc-in">
+        <h3>Su pedido</h3>
+        <p class="calc-sub">Los valores por defecto son un pedido típico de 1.000 blazers.</p>
+
+        <div class="presets"><button type="button" data-qty="1000" data-fob="22.5" data-w="0.65" data-p="blazer" data-fr="1.85" class="on">Pedido de blazers · 1.000 pzas</button><button type="button" data-qty="600" data-fob="14.0" data-w="0.42" data-p="dress" data-fr="1.85">Pedido de vestidos · 600 pzas</button><button type="button" data-qty="1500" data-fob="9.5" data-w="0.28" data-p="shirt" data-fr="1.85">Pedido de camisas · 1.500 pzas</button></div>
+
+        <div class="field">
+          <label for="c-product">Línea de producto</label>
+          <select id="c-product" name="product"><option value="blazer">Trajes de dos piezas · HS 6203</option><option value="dress">Vestidos planos · HS 6204</option><option value="shirt">Camisas y blusas · HS 6205</option><option value="workwear">Overoles de trabajo · HS 6203/6204</option></select>
+        </div>
+
+        <div class="field">
+          <label for="c-qty">Cantidad (piezas) <b data-v="qty">1,000</b></label>
+          <input id="c-qty" type="range" name="qty" min="300" max="5000" step="50" value="1000">
+        </div>
+
+        <div class="field">
+          <label for="c-fob">Precio FOB unitario (USD) <b data-v="fob">$22.50</b></label>
+          <input id="c-fob" type="range" name="fob" min="6" max="60" step="0.5" value="22.5">
+        </div>
+
+        <div class="field">
+          <label for="c-weight">Peso neto por pieza (kg) <b data-v="weight">0.65 kg</b></label>
+          <input id="c-weight" type="range" name="weight" min="0.2" max="1.6" step="0.01" value="0.65">
+        </div>
+
+        <div class="field mb-0">
+          <label for="c-freight">Flete y seguro por pieza (USD) <b data-v="freight">$1.85</b></label>
+          <input id="c-freight" type="range" name="freight" min="0.3" max="3" step="0.05" value="1.85">
+        </div>
+      </div>
+
+      <div class="calc-out">
+        <h3>Costo aterrizado, Guayaquil</h3>
+        <p class="calc-sub">Por pieza, base CIF.</p>
+
+        <div class="big">
+          <span class="num" data-o="per">$0.00</span>
+          <span class="unit">por pieza aterrizada</span>
+          <span class="tot">Total del pedido<b data-o="total">$0.00</b></span>
+        </div>
+
+        <table class="rows">
+          <tr><td><i style="background:#12263A"></i>Mercancía (CIF)</td><td class="n" data-o="goods">—</td></tr>
+          <tr><td><i style="background:#B08D57"></i>Arancel — ad valorem 10%</td><td class="n" data-o="duty">—</td></tr>
+          <tr><td><i style="background:#D9C29A"></i>Arancel — específico, USD 5,50/kg</td><td class="n" data-o="specific">—</td></tr>
+          <tr><td><i style="background:#C9D6E2"></i>FODINFA 0,5%</td><td class="n" data-o="fodinfa">—</td></tr>
+          <tr><td><i style="background:#C9D6E2"></i>IVA 15%</td><td class="n" data-o="iva">—</td></tr>
+          <tr><td><i style="background:#C9D6E2"></i>ISD 5%</td><td class="n" data-o="isd">—</td></tr>
+          <tr class="sum"><td>Aterrizado y gravado, por pieza</td><td class="n" data-o="sum">—</td></tr>
+        </table>
+
+        <div class="stack">
+          <i data-s="goods" style="background:#12263A;width:0"></i>
+          <i data-s="duty" style="background:#B08D57;width:0"></i>
+          <i data-s="spec" style="background:#D9C29A;width:0"></i>
+          <i data-s="other" style="background:#C9D6E2;width:0"></i>
+        </div>
+        <div class="legend">
+          <span><em style="background:#12263A"></em>Mercancía (CIF)</span>
+          <span><em style="background:#B08D57"></em>Arancel — ad valorem 10%</span>
+          <span><em style="background:#D9C29A"></em>Arancel — específico, USD 5,50/kg</span>
+          <span><em style="background:#C9D6E2"></em>todos los impuestos y tasas <b data-o="share">0%</b></span>
+        </div>
+
+        <div class="calc-cta">
+          <button class="btn btn-p btn-sm" type="button" data-act="send">Enviar estas cifras a Seymour</button>
+          <button class="btn btn-s btn-sm" type="button" data-act="copy">Copiar desglose</button>
+        </div>
+        <div class="calc-flash" data-flash></div>
+        <p class="calc-note">Calculado con las tasas reportadas 2024–2025 para los capítulos 61–62. Confirme el arancel vigente para su subpartida antes de comprometer un contenedor.</p>
+      </div>
+
+      <div class="calc-live" data-live>
+        <span class="cl-lbl">por pieza aterrizada</span>
+        <b class="cl-per" data-o="per">$0.00</b>
+        <span class="cl-tot">Total del pedido <b data-o="total">$0.00</b></span>
+        <a class="cl-cta" href="contact.html?intent=quote&amp;style=all">Cotizar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="navy">
+  <div class="wrap">
+    <div class="duty-grid" style="display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:start">
+      <div>
+        <p style="font-size:15px;color:#3C4B58;margin-bottom:15px">Las confecciones que entran a Ecuador no pagan un porcentaje simple. Los capítulos 61–62 se gravan de forma <strong>compuesta: un cargo específico por kilo más un porcentaje ad valorem</strong>; y sobre eso se aplican FODINFA, IVA y el impuesto a la salida de divisas.</p>
+        <p style="font-size:15px;color:#3C4B58;margin-bottom:15px">Por eso dos embarques con el mismo precio FOB pueden tener costos aterrizados muy distintos: <strong>el peso por unidad, la clasificación declarada y la densidad de valor determinan la tasa efectiva</strong>, no el total de la factura.</p>
+        <div class="warn-box">
+          <span class="lbl">Nota arancelaria</span>
+          <p>El acuerdo China–Ecuador vigente desde mayo de 2024 <strong>excluye 828 subpartidas</strong>, entre ellas textiles y confecciones. Los certificados de origen preferenciales no reducen el arancel de prendas en Ecuador; las declaraciones se liquidan por el arancel general.</p>
+        </div>
+      </div>
+      <div>
+        <ul class="cost-list">
+          <li><span>Arancel de importación</span><span>Compuesto: por kilo + ad valorem</span></li>
+          <li><span>FODINFA</span><span>0,5% sobre CIF</span></li>
+          <li><span>IVA</span><span>15%</span></li>
+          <li><span>ISD sobre remesa</span><span>5%</span></li>
+          <li><span>Alivio TLC en confecciones</span><span>No disponible</span></li>
+        </ul>
+        <p class="note-sm mt-20">Tasas reportadas 2024–2025. Confirme el arancel vigente para su subpartida antes de costear un contenedor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>El informe de una página</h2>
+        <p>La aritmética completa —cuatro capas de costo, un ejemplo sobre un pedido de 1.000 blazers y los tres documentos que causan más demoras en aduana— está en un informe de una página que enviamos a compradores.</p>
+        <p>No está bloqueado tras un formulario. Pídelo y le enviamos el PDF: preferimos que costee bien su contenedor antes que capturar su correo.</p>
+        <a class="btn btn-p btn-sm mt-10" href="../landed-cost-note-es.html">Abrir el informe (imprimir / PDF)</a>
+      </div>
+      <div class="lead">
+        <div class="tagline">Qué hacemos al respecto</div>
+        <h3>Tres cosas que mueven el número</h3>
+        <ul>
+          <li>Clasificación revisada línea por línea antes de emitir la factura.</li>
+          <li>Embalaje y planificación de cajas considerando la densidad de peso, porque el cargo específico es por kilo.</li>
+          <li>Estructura de pago coordinada con su banco para que el ISD no sea una sorpresa al liquidar.</li>
+        </ul>
+        <a class="btn btn-p btn-sm" href="contact.html">Pedir un costo estimado</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="foot-note">Ningbo Spruce Import &amp; Export Co., Ltd. · Registrada en Ningbo, Zhejiang.</p>
+    <div class="foot-grid">
+      <div>
+        <h4>SPRUCE</h4>
+        <p class="lh-18">Prendas de sastrería y tejidos planos para importadores de todo el mundo. Un solo equipo, de la ficha técnica al despacho aduanero.</p>
+        <div class="mono">USCC 91330201MA290K1E4D</div>
+        <div class="mono">IE 3302MA290K1E4</div>
+      </div>
+      <div><h4>Explorar</h4><a href="capability.html">Producción y control</a><a href="products.html">Productos</a><a href="lookbook.html">Catálogo</a><a href="profile.html">Registro de embarques</a><a href="duty.html">Aranceles y costo</a><a href="company.html">Credenciales</a><a href="faq.html">Preguntas frecuentes</a></div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="mailto:seymour@nbspruce.com">seymour@nbspruce.com</a>
+        <a href="https://wa.me/8613800000000" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="contact.html">Formulario</a>
+      </div>
+      <div>
+        <h4>Oficina</h4>
+        <p class="lh-18">Building 3, Jiangshan MAX Science Park<br>
+        Yinzhou District, Ningbo 315191<br>
+        Zhejiang, China</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Ningbo Spruce Import &amp; Export Co., Ltd.</span>
+      <span class="mono">USCC 91330201MA290K1E4D · IE 3302MA290K1E4</span>
+    </div>
+  </div>
+</footer>
+<div class="mbar">
+  <a href="https://wa.me/8613800000000?text=Hola%20Spruce%2C%20quiero%20consultar%20un%20pedido." target="_blank" rel="noopener">WhatsApp</a>
+  <a href="contact.html">Consulta</a>
+</div>
+<script>
+document.getElementById('burger').addEventListener('click', function(){
+  var open = document.body.classList.toggle('menu-open');
+  this.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+</script>
+<script src="../assets/calc.js" defer></script>
+</body>
+</html>
