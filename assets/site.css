@@ -178,6 +178,7 @@ section.navy{background:var(--sand);color:var(--ink);border-top:1px solid var(--
 .prod:hover{border-color:#B9C7D3;transform:translateY(-3px)}
 .thumb{aspect-ratio:4/3;overflow:hidden;background:var(--sand);position:relative}
 .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.thumb picture{display:block;width:100%;height:100%}
 .prod:hover .thumb img{transform:scale(1.04)}
 .hs{position:absolute;left:12px;bottom:12px;background:rgba(18,38,58,.82);color:#fff;
   font-size:12px;letter-spacing:.1em;padding:4px 9px;border-radius:2px;backdrop-filter:blur(4px)}
