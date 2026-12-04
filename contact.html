@@ -117,9 +117,11 @@
     var body=(ES?['Nombre: '+d.name,'Empresa: '+(d.company||'-'),'Correo: '+d.email,
       'Interés: '+(d.category||'-'),'','Requerimiento:',d.message||'-','','— enviado desde nbspruce.com']:['Name: '+d.name,'Company: '+(d.company||'-'),'Email: '+d.email,
       'Product interest: '+(d.category||'-'),'','Requirement:',d.message||'-','','— sent from nbspruce.com']).join('\n');
+    var href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
     if (location.protocol.indexOf('http') === 0) {
       var btn = f.querySelector('button[type="submit"]');
       if (btn) btn.disabled = true;
+      var ok = false;
       try {
         var res = await fetch('https://formsubmit.co/ajax/' + TO, {
           method: 'POST',
@@ -127,16 +129,24 @@
           body: JSON.stringify({ name: d.name, email: d.email, company: d.company || '-', category: d.category || '-', message: d.message || '-', _subject: subject, _honey: f.website.value })
         });
         if (res.ok) {
-          m.className='form-msg ok';
-          m.textContent=ES?'Consulta enviada. Confirmaremos el plazo de respuesta al recibirla.':'Enquiry sent. We will confirm our reply time on receipt.';
-          f.reset();
-          if (btn) btn.disabled = false;
-          return;
+          var payload = null;
+          try { payload = await res.json(); } catch(parseErr) { payload = null; }
+          ok = !!(payload && (payload.success === true || String(payload.success).toLowerCase() === 'true'));
         }
-      } catch(err) {}
+      } catch(err) { ok = false; }
       if (btn) btn.disabled = false;
+      if (ok) {
+        m.className='form-msg ok';
+        m.textContent=ES?'Consulta enviada. Confirmaremos el plazo de respuesta al recibirla.':'Enquiry sent. We will confirm our reply time on receipt.';
+        f.reset();
+        return;
+      }
+      m.className='form-msg err';
+      m.innerHTML=(ES?'No se pudo confirmar el envío en línea; sus datos se han conservado. Inténtelo de nuevo, escriba a ':'Online submission could not be confirmed; your inputs have been kept. Please try again, email ')
+        +'<a href="'+href+'" class="link-u">'+TO+'</a>'
+        +(ES?' o contáctenos por WhatsApp.':' or message us on WhatsApp.');
+      return;
     }
-    var href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
     var copied=false;
     try{ if(navigator.clipboard&&navigator.clipboard.writeText){
       await navigator.clipboard.writeText('To: '+TO+'\nSubject: '+subject+'\n\n'+body); copied=true; } }catch(err){}
@@ -152,25 +162,20 @@
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
-  var intent = q.get('intent'), sample = q.get('sample'), style = q.get('style');
-  var key = 'spruce-inquiry';
-  function ssGet(){ try { return JSON.parse(sessionStorage.getItem(key) || 'null'); } catch(e){ return null; } }
-  function ssSet(v){ try { sessionStorage.setItem(key, JSON.stringify(v)); } catch(e){} }
-  var saved = ssGet() || {};
-  if (intent || sample || style) {
-    saved = {intent: intent || '', sample: intent === 'quote' ? '' : (sample || ''), style: style || ''};
-    ssSet(saved);
-    var params = [];
-    if (saved.intent) params.push('intent=' + encodeURIComponent(saved.intent));
-    if (saved.sample) params.push('sample=' + encodeURIComponent(saved.sample));
-    if (saved.style) params.push('style=' + encodeURIComponent(saved.style));
-    var qs = params.join('&');
+  var intent = q.get('intent') || '', sample = q.get('sample') || '', style = q.get('style') || '';
+  try { sessionStorage.removeItem('spruce-inquiry'); } catch(e){}
+  if (!intent && !sample && !style) return;
+  if (intent === 'quote') sample = '';
+  var params = [];
+  if (intent) params.push('intent=' + encodeURIComponent(intent));
+  if (sample) params.push('sample=' + encodeURIComponent(sample));
+  if (style) params.push('style=' + encodeURIComponent(style));
+  var qs = params.join('&');
+  if (qs) {
     document.querySelectorAll('.lang a').forEach(function(a){
       var h = a.getAttribute('href');
       if (h) a.setAttribute('href', h.split('?')[0] + '?' + qs);
     });
-  } else {
-    intent = saved.intent; sample = saved.sample; style = saved.style;
   }
   var f = document.getElementById('rfq'); if (!f) return;
   var msg = f.querySelector('textarea'); if (!msg) return;
