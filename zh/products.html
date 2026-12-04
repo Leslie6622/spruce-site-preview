@@ -27,7 +27,7 @@
 <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="#12263A" stroke-width="2"/>
 <path d="M26 15c-1.5-2-4-3-6.2-3-3 0-5 1.6-5 3.8 0 2.4 2.3 3.2 5.2 4 3.4.9 6 1.9 6 5.1 0 2.9-2.7 4.9-6.3 4.9-2.8 0-5.4-1.2-6.8-3.3"
       fill="none" stroke="#B08D57" stroke-width="2.1" stroke-linecap="round"/></svg><b>SPRUCE</b></a>
-    <div class="nav-links"><a href="index.html">首页</a><a href="capability.html">生产与品控</a><a href="products.html" class="active">供应品类</a><a href="lookbook.html">选款册</a><a href="profile.html">出运记录</a><a href="duty.html">到岸税费测算</a><a href="company.html">企业资质</a><a href="faq.html">常见问答</a></div>
+    <div class="nav-links"><a href="index.html">首页</a><a href="capability.html">生产与品控</a><a href="products.html" class="active">供应品类</a><a href="lookbook.html">选款册</a><a href="profile.html">出运记录</a><a href="duty.html">到岸税费测算</a><a href="company.html">企业资质</a><a href="faq.html">常见问答</a><a class="nav-drawer-cta" href="contact.html">开始询盘</a></div>
     <div class="nav-right">
       <div class="lang"><a href="../products.html">EN</a><span>|</span><a href="../es/products.html">ES</a><span>|</span><a href="products.html" class="on">中文</a></div>
       <a class="nav-cta" href="contact.html">索取报价</a>
@@ -179,10 +179,24 @@
   <a href="contact.html">邮件询盘</a>
 </div>
 <script>
-document.getElementById('burger').addEventListener('click', function(){
-  var o = document.body.classList.toggle('menu-open');
-  this.setAttribute('aria-expanded', o ? 'true' : 'false');
-});
+(function(){
+  var b = document.getElementById('burger');
+  function closeMenu(){
+    document.body.classList.remove('menu-open');
+    if (b) b.setAttribute('aria-expanded', 'false');
+  }
+  if (b) b.addEventListener('click', function(e){
+    e.stopPropagation();
+    var o = document.body.classList.toggle('menu-open');
+    this.setAttribute('aria-expanded', o ? 'true' : 'false');
+  });
+  document.addEventListener('click', function(e){
+    if (document.body.classList.contains('menu-open') && !e.target.closest('nav')) closeMenu();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) closeMenu();
+  });
+})();
 </script>
 </body>
 </html>
