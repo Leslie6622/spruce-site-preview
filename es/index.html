@@ -46,6 +46,7 @@
     <div class="hero-left reveal">
       <div class="eyebrow">Ningbo, China · Desde 2017 · Exportadores de confección y tejidos</div>
       <h1>Trajes de dos piezas y <em>ropa de trabajo pesada</em> para importadores globales.</h1>
+      <div class="rotator" aria-hidden="true" data-words="[&quot;trajes de dos piezas&quot;, &quot;overoles&quot;, &quot;blazers&quot;, &quot;tejidos planos&quot;, &quot;camisas&quot;]"><span class="rot">trajes de dos piezas</span></div>
       <p class="lede">Desde Ningbo gestionamos desarrollo de prendas, sala de muestras, control de calidad en fábricas asociadas y documentación directa de exportación para importadores globales.</p>
       <div class="hero-actions">
         <a class="btn btn-p" href="products.html">Ver productos</a>
@@ -98,6 +99,8 @@
   </div>
 </section>
 
+
+<div class="gallery" aria-hidden="true"><div class="gallery-track"><figure><img src="../images/prod-blazer.jpg" alt="" loading="lazy" width="1400" height="1050"></figure><figure><img src="../images/prod-fabric.jpg" alt="" loading="lazy" width="1400" height="1050"></figure><figure><img src="../images/papers.jpg" alt="" loading="lazy" width="1500" height="1000"></figure><figure><img src="../images/prod-overalls.jpg" alt="" loading="lazy" width="1400" height="1050"></figure><figure><img src="../images/workbench.jpg" alt="" loading="lazy" width="1536" height="680"></figure><figure><img src="../images/prod-shirt.jpg" alt="" loading="lazy" width="1400" height="1050"></figure><figure><img src="../images/swatch-card.jpg" alt="" loading="lazy" width="1600" height="1000"></figure><figure><img src="../images/prod-dress.jpg" alt="" loading="lazy" width="1400" height="1050"></figure><figure><img src="../images/prod-unstructured-blazer.jpg" alt="" loading="lazy" width="1400" height="1050"></figure><figure><img src="../images/prod-chino.jpg" alt="" loading="lazy" width="1400" height="1050"></figure><figure><img src="../images/qc-inline.jpg" alt="" loading="lazy" width="1672" height="941"></figure><figure><img src="../images/showroom.jpg" alt="" loading="lazy" width="1800" height="800"></figure><figure><img src="../images/prod-blazer.jpg" alt="" loading="lazy" width="1400" height="1050"></figure><figure><img src="../images/prod-fabric.jpg" alt="" loading="lazy" width="1400" height="1050"></figure><figure><img src="../images/papers.jpg" alt="" loading="lazy" width="1500" height="1000"></figure><figure><img src="../images/prod-overalls.jpg" alt="" loading="lazy" width="1400" height="1050"></figure><figure><img src="../images/workbench.jpg" alt="" loading="lazy" width="1536" height="680"></figure><figure><img src="../images/prod-shirt.jpg" alt="" loading="lazy" width="1400" height="1050"></figure><figure><img src="../images/swatch-card.jpg" alt="" loading="lazy" width="1600" height="1000"></figure><figure><img src="../images/prod-dress.jpg" alt="" loading="lazy" width="1400" height="1050"></figure><figure><img src="../images/prod-unstructured-blazer.jpg" alt="" loading="lazy" width="1400" height="1050"></figure><figure><img src="../images/prod-chino.jpg" alt="" loading="lazy" width="1400" height="1050"></figure><figure><img src="../images/qc-inline.jpg" alt="" loading="lazy" width="1672" height="941"></figure><figure><img src="../images/showroom.jpg" alt="" loading="lazy" width="1800" height="800"></figure></div></div>
 
 <section>
   <div class="wrap">
@@ -241,6 +244,23 @@
       var y = window.scrollY;
       if (y < 700) art.style.transform = 'translateY(' + (y * 0.045) + 'px)';
     }, { passive: true });
+  }
+
+  var rotEl = document.querySelector('.rotator');
+  if (rotEl && !reduce) {
+    var list = [];
+    try { list = JSON.parse(rotEl.getAttribute('data-words').replace(/&quot;/g, '"')); } catch (e) {}
+    var node = rotEl.querySelector('.rot'), idx = 0;
+    if (list.length > 1 && node) {
+      setInterval(function(){
+        node.classList.add('out');
+        setTimeout(function(){
+          idx = (idx + 1) % list.length;
+          node.textContent = list[idx];
+          node.classList.remove('out');
+        }, 280);
+      }, 2600);
+    }
   }
 
   /* ---- 环形展厅：桌面/手机自适应椭圆轨道 + 悬停/触控滑动 ---- */
