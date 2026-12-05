@@ -427,8 +427,8 @@ a.cs:hover{background:#FDFCFA}
 .door .img .lbl{font-size:12px}
 
 /* 移动端首屏实拍图 */
-.imgbox.img-prod-blazer{background-image:url(../images/prod-blazer.jpg)}
-.imgbox.img-prod-trims{background-image:url(../images/prod-trims.jpg)}
+.imgbox.img-prod-blazer{background-image:url(../images/prod-blazer.jpg);background-image:image-set(url(../images/prod-blazer.webp) type("image/webp"),url(../images/prod-blazer.jpg) type("image/jpeg"))}
+.imgbox.img-prod-trims{background-image:url(../images/prod-trims.jpg);background-image:image-set(url(../images/prod-trims.webp) type("image/webp"),url(../images/prod-trims.jpg) type("image/jpeg"))}
 
 /* 2026-12 首屏与区块留白收口 */
 :root{--section-pad:52px;--section-tight:36px}
