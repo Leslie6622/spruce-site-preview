@@ -27,7 +27,8 @@ picture{display:contents}
 
 /* grid blowout guard */
 .stats-in>*,.trust-in>*,.grid2>*,.grid3>*,.split>*,.contact-in>*,.entity-in>*,
-.duty-grid>*,.tp-in>*,.prods>*,.flow>*,.row2>*,.layers>*,.cards>*{min-width:0}
+.duty-grid>*,.tp-in>*,.prods>*,.flow>*,.row2>*,.layers>*,.cards>*,
+.sd-sample>*,.case>*,.case-prev>*,.lb-sheet>*,.phero-in>*,.faq-layout>*,.hs-note>*{min-width:0}
 .kv>span,.bar-lab>span,.addr,.ent-table td{min-width:0;overflow-wrap:anywhere}
 
 /* ---------- NAV ---------- */
@@ -642,20 +643,21 @@ a,button,.prod img,.mod figure img,.card{
 @media (max-width:860px){ .sd-gallery .imgbox{aspect-ratio:4/3} }
 
 /* ---------- 样品模块 ---------- */
-.sd-sample{display:grid;grid-template-columns:55fr 45fr;gap:38px;align-items:start}
-.sd-sample-fig{margin:0;border:1px solid var(--hair);background:#fff}
+.sd-sample{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:38px;align-items:start}
+.sd-sample-fig{margin:0;border:1px solid var(--hair);background:#fff;min-width:0}
 .sd-sample-fig img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .sd-sample-fig figcaption{padding:10px 12px;font-size:12.5px;letter-spacing:.06em;
   text-transform:uppercase;color:#64748B;border-top:1px solid var(--hair)}
+.sd-sample-body{min-width:0;max-width:100%}
 .sd-sample-body h2{margin-bottom:10px}
 .sd-sample-body > p{font-size:14.5px;color:#4A5964;max-width:52ch}
-.sd-types{margin:20px 0 18px;width:100%}
+.sd-types{margin:20px 0 18px;width:100%;max-width:100%}
 .sd-types th{font-size:12px}
 .sd-types td{font-size:13.5px}
 .sd-type-btns{display:flex;gap:10px;flex-wrap:wrap}
 .sd-type-btns .btn{padding:11px 18px;font-size:13px}
 @media (max-width:880px){
-  .sd-sample{grid-template-columns:1fr;gap:22px}
+  .sd-sample{grid-template-columns:minmax(0,1fr);gap:22px}
   .sd-sample-fig img{aspect-ratio:4/3}
 }
 
