@@ -27,7 +27,7 @@ img{display:block;max-width:100%;height:auto}
 /* grid blowout guard */
 .stats-in>*,.trust-in>*,.grid2>*,.grid3>*,.split>*,.contact-in>*,.entity-in>*,
 .duty-grid>*,.tp-in>*,.prods>*,.flow>*,.row2>*,.layers>*,.cards>*{min-width:0}
-.kv>span,.bar-lab>span,.addr,.tbl td,.ent-table td{min-width:0;overflow-wrap:anywhere}
+.kv>span,.bar-lab>span,.addr,.ent-table td{min-width:0;overflow-wrap:anywhere}
 
 /* ---------- NAV ---------- */
 nav{position:sticky;top:0;z-index:120;background:rgba(251,250,248,.95);
@@ -595,16 +595,12 @@ a,button,.prod img,.mod figure img,.card{
 /* ---------- TABLE SCROLL FIX ---------- */
 @media (max-width:760px){
   html,body{max-width:100%;overflow-x:hidden}
-  .tbl{display:block;width:100%;max-width:100%;overflow-x:auto}
-  .tbl th,.tbl td{white-space:nowrap}
+  .tbl{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tbl th,.tbl td{white-space:nowrap;font-size:13.5px;padding:10px 12px}
+  .tbl.sd-spec,.split .tbl{display:table;width:100%;overflow-x:visible}
+  .tbl.sd-spec th,.tbl.sd-spec td,.split .tbl th,.split .tbl td{white-space:normal;overflow-wrap:break-word;padding:10px 8px}
   .bar-row{flex-wrap:wrap;gap:4px}
   .bar-lab{min-width:0}
-}
-
-/* ---------- NARROW CELLS (<=430px) ---------- */
-@media (max-width:430px){
-  .tbl th,.tbl td{white-space:normal;font-size:13.5px;padding:10px 8px}
-  .tbl thead,.tbl tbody,.tbl tr{width:100%}
 }
 
 /* 数据来源：整幅布局，避免左侧长段留白 */
